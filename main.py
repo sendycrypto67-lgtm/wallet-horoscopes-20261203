@@ -21,6 +21,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    # Read-back verification: the file on disk must be exactly the entry.
+    with open(os.path.join(out_dir, "entry.txt"), "r", encoding="utf-8") as f:
+        assert f.read() == ENTRY, "entry.txt read-back mismatch"
 
 
 if __name__ == "__main__":
